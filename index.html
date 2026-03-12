@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AquaCRM — CRM для бассейна</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>AquaCRM</h1>
+        <p>Простая CRM для управления клиентами бассейна</p>
+      </div>
+      <button id="resetData" class="danger ghost">Сбросить данные</button>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Клиенты</h2>
+        <form id="clientForm" class="stack">
+          <label>
+            Имя клиента
+            <input type="text" id="clientName" placeholder="Например: Иван Петров" required />
+          </label>
+          <label>
+            Телефон
+            <input type="tel" id="clientPhone" placeholder="+7 (900) 000-00-00" required />
+          </label>
+          <button type="submit">Добавить клиента</button>
+        </form>
+        <ul id="clientList" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Группы</h2>
+        <form id="groupForm" class="stack">
+          <label>
+            Название группы
+            <input type="text" id="groupName" placeholder="Например: Детская, 7-9 лет" required />
+          </label>
+          <label>
+            Тренер
+            <input type="text" id="coachName" placeholder="Например: Ольга Смирнова" required />
+          </label>
+          <button type="submit">Добавить группу</button>
+        </form>
+        <ul id="groupList" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Запись в группу</h2>
+        <form id="enrollmentForm" class="stack">
+          <label>
+            Клиент
+            <select id="enrollClient" required></select>
+          </label>
+          <label>
+            Группа
+            <select id="enrollGroup" required></select>
+          </label>
+          <button type="submit">Записать клиента</button>
+        </form>
+
+        <h3>Текущие записи</h3>
+        <ul id="enrollmentList" class="list"></ul>
+      </section>
+
+      <section class="card wide">
+        <h2>Учет занятий</h2>
+        <form id="lessonForm" class="stack row-on-desktop">
+          <label>
+            Дата
+            <input type="date" id="lessonDate" required />
+          </label>
+          <label>
+            Клиент
+            <select id="lessonClient" required></select>
+          </label>
+          <label>
+            Группа
+            <select id="lessonGroup" required></select>
+          </label>
+          <label>
+            Статус
+            <select id="lessonStatus" required>
+              <option value="Посетил">Посетил</option>
+              <option value="Пропустил">Пропустил</option>
+              <option value="Отработка">Отработка</option>
+            </select>
+          </label>
+          <button type="submit">Добавить запись</button>
+        </form>
+
+        <div class="filters">
+          <label>
+            Фильтр по клиенту
+            <select id="filterClient"></select>
+          </label>
+          <label>
+            Фильтр по группе
+            <select id="filterGroup"></select>
+          </label>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Клиент</th>
+              <th>Группа</th>
+              <th>Статус</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="lessonTableBody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <template id="listItemTemplate">
+      <li class="list-item">
+        <span class="text"></span>
+        <button class="danger" type="button">Удалить</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
